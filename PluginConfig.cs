@@ -1,4 +1,5 @@
 ﻿using HMUI;
+using IPA.Config.Data;
 using IPA.Config.Stores;
 using IPA.Config.Stores.Attributes;
 using IPA.Config.Stores.Converters;
@@ -42,7 +43,7 @@ namespace BetterPause
 		[UseConverter(typeof(HexColorConverter))]
 		public virtual Color MapperNameColor { get; set; } = new Color(1f, 0.4f, 0.7f);
 		public virtual bool EnableDiffColor { get; set; } = false;
-		[UseConverter(typeof(HexColorConverter))]
+		[UseConverter(typeof(HexAlphaColorConverter))]
 		public virtual Color DiffColor { get; set; } = new Color(1f, 1f, 1f).ColorWithAlpha(0.75f);
 
 		//Custom Button Colors
@@ -64,9 +65,9 @@ namespace BetterPause
 		public virtual bool EnableIForgorIntegration { get; set; } = false;
 		public virtual bool SyncColorsFromMainBackground { get; set; } = false;
 		public virtual bool FlipSyncedColors { get; set; } = false;
-		[UseConverter(typeof(HexColorConverter))]
+		[UseConverter(typeof(HexAlphaColorConverter))]
 		public Color IForgorGradientColor1 { get; set; } = Color.gray.ColorWithAlpha(0.5f);
-		[UseConverter(typeof(HexColorConverter))]
+		[UseConverter(typeof(HexAlphaColorConverter))]
 		public Color IForgorGradientColor2 { get; set; } = Color.gray.ColorWithAlpha(0.5f);
 		[UseConverter(typeof(EnumConverter<ImageView.GradientDirection>))]
 		public virtual ImageView.GradientDirection IForgorGradientDirection { get; set; } = ImageView.GradientDirection.Horizontal;
@@ -75,5 +76,19 @@ namespace BetterPause
 		{
 
 		}
+	}
+
+	// BSIPA's HexColorConverter doesn't save the transparency
+	internal class HexAlphaColorConverter : ValueConverter<Color>
+	{
+		public override Color FromValue(Value value, object parent)
+		{
+			if (value is Text text && ColorUtility.TryParseHtmlString(text.Value, out var color))
+				return color;
+
+			throw new ArgumentException("Value cannot be parsed into a Color.", nameof(value));
+		}
+
+		public override Value ToValue(Color obj, object parent) => Value.Text($"#{ColorUtility.ToHtmlStringRGBA(obj)}");
 	}
 }
