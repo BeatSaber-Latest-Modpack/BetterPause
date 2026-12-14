@@ -4,7 +4,6 @@ using HMUI;
 using ModestTree;
 using SiraUtil.Affinity;
 using System.Linq;
-using System.Security.Cryptography.Xml;
 using TMPro;
 using UnityEngine;
 
@@ -19,7 +18,7 @@ namespace BetterPause.Patches
 		}
 
 		[AffinityPostfix]
-		[AffinityPatch(typeof(LevelBar), nameof(LevelBar.Setup), AffinityMethodType.Normal, null, typeof(BeatmapLevel), typeof(BeatmapDifficulty), typeof(BeatmapCharacteristicSO))]
+		[AffinityPatch(typeof(LevelBar), nameof(LevelBar.Setup), AffinityMethodType.Normal, null, typeof(BeatmapLevel), typeof(BeatmapDifficulty), typeof(BeatmapCharacteristic))]
 		public void Postfix(LevelBar __instance, BeatmapLevel beatmapLevel)
 		{
 			Plugin.Log.Debug("Setting up...");	
